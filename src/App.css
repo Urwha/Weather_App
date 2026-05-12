@@ -1,0 +1,324 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Main App Background */
+.app-container {
+  min-height: 100vh;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px 20px;
+
+  background: linear-gradient(
+    135deg,
+    #87ceeb 0%,
+    #b8e3ff 50%,
+    #dff3ff 100%
+  );
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* Main Content */
+.main-content {
+  width: 100%;
+  max-width: 1000px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 30px;
+
+  z-index: 10;
+}
+
+/* Search Section */
+.search-wrapper {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Weather Section */
+.weather-section {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 25px;
+}
+
+/* Error Box */
+.error-message {
+  background: rgba(255, 77, 77, 0.9);
+  color: white;
+
+  padding: 14px 20px;
+
+  border-radius: 14px;
+
+  font-size: 16px;
+  font-weight: 500;
+
+  text-align: center;
+}
+
+/* Loading */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-icon {
+  font-size: 70px;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Clouds */
+.cloud-background {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Cloud Base */
+.cloud {
+  position: absolute;
+
+  background: rgba(255, 255, 255, 0.7);
+
+  border-radius: 100px;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+
+  background: rgba(255, 255, 255, 0.7);
+
+  border-radius: 100px;
+}
+
+/* Cloud 1 */
+.cloud1 {
+  width: 140px;
+  height: 40px;
+
+  top: 12%;
+  left: 8%;
+
+  animation: float 9s ease-in-out infinite;
+}
+
+.cloud1::before {
+  width: 50px;
+  height: 50px;
+
+  top: -25px;
+  left: 15px;
+}
+
+.cloud1::after {
+  width: 35px;
+  height: 35px;
+
+  top: -15px;
+  right: 15px;
+}
+
+/* Cloud 2 */
+.cloud2 {
+  width: 120px;
+  height: 35px;
+
+  top: 20%;
+  right: 10%;
+
+  animation: float 11s ease-in-out infinite;
+}
+
+.cloud2::before {
+  width: 45px;
+  height: 45px;
+
+  top: -22px;
+  left: 10px;
+}
+
+.cloud2::after {
+  width: 30px;
+  height: 30px;
+
+  top: -12px;
+  right: 12px;
+}
+
+/* Cloud 3 */
+.cloud3 {
+  width: 160px;
+  height: 45px;
+
+  bottom: 15%;
+  left: 15%;
+
+  opacity: 0.6;
+
+  animation: float 13s ease-in-out infinite;
+}
+
+.cloud3::before {
+  width: 55px;
+  height: 55px;
+
+  top: -28px;
+  left: 18px;
+}
+
+.cloud3::after {
+  width: 38px;
+  height: 38px;
+
+  top: -18px;
+  right: 18px;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+
+  50% {
+    transform: translateX(35px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .main-content {
+    gap: 20px;
+  }
+
+  .loading-icon {
+    font-size: 50px;
+  }
+}
+
+.toggle-btn,
+.location-btn {
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: none;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.toggle-btn {
+  background: rgba(255,255,255,0.4);
+}
+
+.location-btn {
+  background: #22c55e;
+  color: white;
+}
+
+.location-btn:hover {
+  background: #16a34a;
+}
+
+.forecast-card {
+  width: 100%;
+  max-width: 1000px;
+
+  background: rgba(255,255,255,0.2);
+
+  backdrop-filter: blur(15px);
+
+  border-radius: 30px;
+
+  padding: 30px;
+
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+.forecast-title {
+  text-align: center;
+
+  font-size: 32px;
+  font-weight: bold;
+
+  margin-bottom: 30px;
+}
+
+.hourly-container {
+  display: flex;
+
+  gap: 20px;
+
+  overflow-x: auto;
+
+  padding-bottom: 10px;
+}
+
+.hour-card {
+  min-width: 130px;
+
+  background: rgba(255,255,255,0.3);
+
+  padding: 20px;
+
+  border-radius: 24px;
+
+  text-align: center;
+
+  backdrop-filter: blur(10px);
+}
+
+.hour-card .temp {
+  font-size: 28px;
+  font-weight: bold;
+}
